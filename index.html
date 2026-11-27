@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samarth Gupta — Employer &amp; Client Data Dossier</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-[#060a13] text-slate-100 font-sans antialiased grid-bg min-h-screen">
+
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#060a13]/85 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 font-mono font-bold">SG</span>
+        <div>
+          <div class="font-bold text-sm sm:text-base leading-tight">Samarth Gupta — Proof &amp; Impact Dossier</div>
+          <div class="text-xs font-mono text-slate-400">Noida, India · B.Tech CS (8.39/10) · Chegg CS Consultant</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/Samarth211103" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-700 hover:border-cyan-400 transition">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/samarth-gupta-58b74128b/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-500 text-slate-950 font-semibold hover:bg-cyan-400 transition">LinkedIn ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- Role-Fit Lens Selector -->
+    <section class="p-5 rounded-2xl bg-[#0c1322] border border-slate-800 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Interactive Employer / Client Lens</span>
+          <h1 class="text-xl sm:text-2xl font-bold mt-0.5">What role or problem are you hiring for?</h1>
+        </div>
+        <div class="flex flex-wrap gap-2" id="roleButtons">
+          <button type="button" data-role="all" class="role-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500 text-slate-950">All-Rounder View</button>
+          <button type="button" data-role="da" class="role-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Data Analyst</button>
+          <button type="button" data-role="ml" class="role-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">ML / Data Science</button>
+          <button type="button" data-role="it" class="role-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">IT Support / Ops</button>
+        </div>
+      </div>
+
+      <div id="roleBanner" class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
+    </section>
+
+    <!-- Verified KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <div class="p-4 rounded-2xl bg-[#0c1322] border border-slate-800">
+        <div class="text-xs font-mono text-slate-400">DATASETS CLEANED</div>
+        <div class="text-2xl sm:text-3xl font-bold font-mono text-cyan-400 mt-1">58+</div>
+        <div class="text-xs text-slate-400 mt-1">+25% data consistency</div>
+      </div>
+      <div class="p-4 rounded-2xl bg-[#0c1322] border border-slate-800">
+        <div class="text-xs font-mono text-slate-400">SQL QUERIES</div>
+        <div class="text-2xl sm:text-3xl font-bold font-mono text-violet-400 mt-1">30+</div>
+        <div class="text-xs text-slate-400 mt-1">Joins, CTEs, Windows</div>
+      </div>
+      <div class="p-4 rounded-2xl bg-[#0c1322] border border-slate-800">
+        <div class="text-xs font-mono text-slate-400">BI DASHBOARDS</div>
+        <div class="text-2xl sm:text-3xl font-bold font-mono text-emerald-400 mt-1">15+</div>
+        <div class="text-xs text-slate-400 mt-1">+25% accuracy @ Codec</div>
+      </div>
+      <div class="p-4 rounded-2xl bg-[#0c1322] border border-slate-800">
+        <div class="text-xs font-mono text-slate-400">ML ROC-AUC</div>
+        <div class="text-2xl sm:text-3xl font-bold font-mono text-amber-400 mt-1">0.991</div>
+        <div class="text-xs text-slate-400 mt-1">0.847 PR-AUC (LightGBM)</div>
+      </div>
+      <div class="p-4 rounded-2xl bg-[#0c1322] border border-slate-800 col-span-2 lg:col-span-1">
+        <div class="text-xs font-mono text-slate-400">DELIVERY &amp; GPA</div>
+        <div class="text-2xl sm:text-3xl font-bold font-mono text-sky-400 mt-1">100%</div>
+        <div class="text-xs text-slate-400 mt-1">On-time · 8.39/10 CGPA</div>
+      </div>
+    </section>
+
+    <!-- Employer Parameters + Evidence Matrix -->
+    <section class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-5 p-5 rounded-2xl bg-[#0c1322] border border-slate-800 flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-bold">Employer Evaluation Parameters</h2>
+          <p class="text-xs text-slate-400 mt-1">Click any parameter on the right to inspect the exact supporting evidence.</p>
+          <div class="relative h-72 mt-4">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+        <div class="text-[11px] font-mono text-slate-500 mt-2">
+          * Indices reflect verified internship outputs, Cisco labs, ML validation &amp; B.Tech coursework.
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 p-5 rounded-2xl bg-[#0c1322] border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold">Parameter-by-Parameter Proof</h2>
+          <span class="text-xs font-mono text-cyan-400">Click to inspect</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2.5" id="paramButtons"></div>
+        <div id="paramDetail" class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Concrete Output Volume & Timeline -->
+    <section class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 p-5 rounded-2xl bg-[#0c1322] border border-slate-800">
+        <h2 class="text-base font-bold">Verified Output Volume by Deliverable</h2>
+        <p class="text-xs text-slate-400 mt-1">Exact counts from internships, Cisco labs, and deployed repositories.</p>
+        <div class="relative h-72 mt-4">
+          <canvas id="outputChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 p-5 rounded-2xl bg-[#0c1322] border border-slate-800">
+        <h2 class="text-base font-bold">Business &amp; Technical Impact Highlights</h2>
+        <p class="text-xs text-slate-400 mt-1">Concrete before/after &amp; ROI findings across real projects.</p>
+        <div class="mt-4 space-y-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold text-emerald-400">Reporting Accuracy &amp; Consistency</div>
+              <div class="text-xs text-slate-300 mt-0.5">Lifted downstream reporting accuracy by 25% at Codec Technologies and data consistency by 25% across 58 datasets at Coding Ninjas.</div>
+            </div>
+            <span class="font-mono font-bold text-emerald-400 shrink-0">+25%</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold text-amber-400">Ad Spend Optimization (Facebook Ads)</div>
+              <div class="text-xs text-slate-300 mt-0.5">Isolated top campaign at ₹1.01 cost-per-result (117 conversions) and flagged ₹30.55 CPR underperformer for cut.</div>
+            </div>
+            <span class="font-mono font-bold text-amber-400 shrink-0">30x CPR gap</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold text-cyan-400">Sensor Anomaly Detection (LightGBM)</div>
+              <div class="text-xs text-slate-300 mt-0.5">Engineered temporal &amp; log-decoded features with stratified k-fold CV on imbalanced energy-manufacturing sensor data.</div>
+            </div>
+            <span class="font-mono font-bold text-cyan-400 shrink-0">0.991 AUC</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold text-violet-400">Gap-Free Timeline (Jul 2020 – Nov 2026)</div>
+              <div class="text-xs text-slate-300 mt-0.5">Continuous academic, internship, Cisco certification prep, and Chegg CS consulting progression with zero unaccounted months.</div>
+            </div>
+            <span class="font-mono font-bold text-violet-400 shrink-0">100%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const ROLE_LENSES = {
+      all: {
+        summary: 'Versatile Computer Science graduate combining BI analytics (15+ dashboards), applied ML (0.991 ROC-AUC), IT networking (Cisco), and active CS consulting (Chegg India).',
+        highlight: 'Best fit for hybrid Data, Technical Analyst, or Graduate CS/IT roles.'
+      },
+      da: {
+        summary: 'Cleaned 58+ datasets (+25% consistency), wrote 30+ SQL queries (CTEs, Window Functions), and shipped 15+ Power BI & Tableau dashboards (+25% accuracy).',
+        highlight: 'Proven ROI: ₹1.01 vs ₹30.55 CPR ad optimization & 4-year Global Superstore DAX model.'
+      },
+      ml: {
+        summary: 'Built an end-to-end LightGBM supervised anomaly-detection pipeline for energy-manufacturing sensors with temporal/log-decoded features and stratified k-fold CV.',
+        highlight: 'Validated at 0.991 ROC-AUC and 0.847 PR-AUC under severe class imbalance.'
+      },
+      it: {
+        summary: 'Completed Cisco Networking Basics (13 hands-on labs / 17 modules) and IT Customer Support Basics (CCST-IT aligned) in Oct 2026.',
+        highlight: 'Hands-on with TCP/IP, DNS, DHCP, Cisco Packet Tracer, Windows/Linux, Freshdesk & Jira.'
+      }
+    };
+
+    const PARAMETERS = [
+      {
+        id: 'data',
+        label: 'Data Cleaning & SQL',
+        score: 90,
+        proofTitle: '58+ Datasets & 30+ Complex SQL Queries',
+        bullets: [
+          'Standardized 58 datasets at Coding Ninjas using Python (Pandas, NumPy), SQL, and Excel (+25% consistency).',
+          'Validated 10+ analytics tasks at Codec Technologies (+25% downstream reporting accuracy).',
+          'Authored 30+ SQL queries using Joins, CTEs, Subqueries, and Window Functions.'
+        ]
+      },
+      {
+        id: 'bi',
+        label: 'BI & Storytelling',
+        score: 90,
+        proofTitle: '15+ Power BI & Tableau Dashboards',
+        bullets: [
+          'Shipped 8+ Power BI/Tableau dashboards used directly by project heads at Codec Technologies.',
+          'Built multi-page Global Superstore Power BI dashboard with custom DAX measures (2015–2018 data).',
+          'Surfaced $526K top-earning hosts in StayCatin Tableau story & ₹1.01 CPR top Facebook Ads campaign.'
+        ]
+      },
+      {
+        id: 'ml',
+        label: 'Applied Machine Learning',
+        score: 85,
+        proofTitle: '0.991 ROC-AUC LightGBM Pipeline',
+        bullets: [
+          'Built end-to-end supervised sensor anomaly-detection pipeline in Python (LightGBM, Scikit-learn).',
+          'Engineered temporal and log-decoded features and handled class imbalance via stratified k-fold CV.',
+          'Achieved 0.991 ROC-AUC and 0.847 PR-AUC on validation.'
+        ]
+      },
+      {
+        id: 'exec',
+        label: 'Execution & Reliability',
+        score: 92,
+        proofTitle: '100% On-Time Delivery & Zero Timeline Gaps',
+        bullets: [
+          'Maintained 100% on-time delivery across all weekly modules and milestones at Codec Technologies.',
+          'Active Consultant – Computer Science at Chegg India (Oct 2026 – Present).',
+          'Continuous, gap-free timeline from Jul 2020 through Nov 2026.'
+        ]
+      },
+      {
+        id: 'it',
+        label: 'IT Support & Networking',
+        score: 85,
+        proofTitle: 'Cisco Networking & Help Desk Labs (Oct 2026)',
+        bullets: [
+          'Completed 13 hands-on labs across 17 modules in Cisco Networking Basics.',
+          'Configured LANs, wireless routers, IP addressing, DNS/DHCP, and verified HTTP/Email/FTP traffic.',
+          'Trained in Freshdesk, osTicket, Jira Service Management, and structured incident notes.'
+        ]
+      },
+      {
+        id: 'cs',
+        label: 'CS Core & Communication',
+        score: 88,
+        proofTitle: '8.39/10 B.Tech CS + Bilingual Communication',
+        bullets: [
+          'B.Tech in Computer Science from CCS University (S.C.R.I.E.T., Meerut) with 8.39 / 10 CGPA.',
+          'Daily problem-solving in DSA, Operating Systems, DBMS, and Computer Networks at Chegg India.',
+          'English (Professional Working) & Hindi (Native).'
+        ]
+      }
+    ];
+
+    let activeRole = 'all';
+    let activeParam = 'data';
+
+    function renderRoleBanner() {
+      const data = ROLE_LENSES[activeRole];
+      document.getElementById('roleBanner').innerHTML = `
+        <div>
+          <div class="font-semibold text-white">${data.summary}</div>
+          <div class="text-xs font-mono text-cyan-400 mt-1">${data.highlight}</div>
+        </div>
+      `;
+    }
+
+    function renderParams() {
+      const container = document.getElementById('paramButtons');
+      container.innerHTML = PARAMETERS.map(p => {
+        const isActive = p.id === activeParam;
+        return `
+          <button type="button" data-param="${p.id}" class="param-btn text-left p-3 rounded-xl border transition ${isActive ? 'bg-cyan-500/15 border-cyan-400 text-white' : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-600'}">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span>${p.label}</span>
+              <span class="text-cyan-400 font-bold">${p.score}/100</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.param-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeParam = btn.getAttribute('data-param');
+          renderParams();
+        });
+      });
+
+      const current = PARAMETERS.find(p => p.id === activeParam);
+      document.getElementById('paramDetail').innerHTML = `
+        <div class="text-xs font-mono text-cyan-400 uppercase">${current.label} — Supporting Evidence</div>
+        <h3 class="text-base font-bold text-white">${current.proofTitle}</h3>
+        <ul class="space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+          ${current.bullets.map(b => `<li>${b}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function initCharts() {
+      new Chart(document.getElementById('radarChart').getContext('2d'), {
+        type: 'radar',
+        data: {
+          labels: PARAMETERS.map(p => p.label),
+          datasets: [{
+            label: 'Readiness Score',
+            data: PARAMETERS.map(p => p.score),
+            backgroundColor: 'rgba(6, 182, 212, 0.22)',
+            borderColor: '#22d3ee',
+            pointBackgroundColor: '#22d3ee',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { display: false, stepSize: 25 },
+              grid: { color: 'rgba(148, 163, 184, 0.16)' },
+              angleLines: { color: 'rgba(148, 163, 184, 0.16)' },
+              pointLabels: { color: '#cbd5e1', font: { size: 11 } }
+            }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('outputChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'Datasets Cleaned (Coding Ninjas)',
+            'SQL Queries Written',
+            'Cisco Hands-On Labs',
+            'Datasets Validated (Codec)',
+            'BI Dashboards (Codec)',
+            'BI Dashboards (Coding Ninjas)'
+          ],
+          datasets: [{
+            label: 'Verified Count',
+            data: [58, 30, 13, 10, 8, 8],
+            backgroundColor: ['#06b6d4', '#8b5cf6', '#f59e0b', '#10b981', '#38bdf8', '#a855f7'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: 'rgba(148, 163, 184, 0.12)' }, ticks: { color: '#94a3b8' } },
+            y: { grid: { display: false }, ticks: { color: '#cbd5e1' } }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      renderRoleBanner();
+      renderParams();
+      initCharts();
+
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeRole = btn.getAttribute('data-role');
+          document.querySelectorAll('.role-btn').forEach(b => {
+            b.className = 'role-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700';
+          });
+          btn.className = 'role-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500 text-slate-950';
+          renderRoleBanner();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
